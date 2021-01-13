@@ -11,4 +11,4 @@ Do NOT use any of the deprecated tags:
 
 No matter what, a closing PHP tag (`?>`) **must** be present before any HTML or the page will not parse correctly. Files containing PHP must **not** leave out a closing PHP tag (`?>`) at the end of the file.
 
-All files must include an opening (`<?php` or `<?=`) and closing (`?>`) PHP tag before any `echo` statements ot HTML or else the page will not parse correctly.
+All files must include an opening (`<?php` or `<?=`) and closing (`?>`) PHP tag before any `echo` statements or HTML or else the page will not parse correctly.
