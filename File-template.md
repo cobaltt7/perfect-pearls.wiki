@@ -4,6 +4,7 @@ $design["title"]       = "[TITLE]";
 $design["description"] = "[DESCRIPTION]";
 $design["keywords"]    = "[KEYWORDS]";
 $design["head"]        = "[HEAD]";
+# Any other PHP here will be evaluated before the rest of the page starts being evaluated.
 ?>
 
 [CONTENT]
@@ -13,7 +14,7 @@ $design["head"]        = "[HEAD]";
 
 [KEYWORDS] is a list of words describing the page, comma-delimited.
 
-[CONTENT] is a mix of PHP and HTML code (although it can be one or the other as well) to be injected between the header and footer, inside a <main> and a .container. Even if [CONTENT] starts with PHP code, a closing PHP tag (`?>`) MUST be present before any HTML or the page will not parse correctly. You can put more lines of PHP before that tag to have it evaluated before anything is printed out. Files containing PHP must NOT leave out a closing PHP tag (`?>`) at the end of the file.
+[CONTENT] is a mix of PHP and HTML code (although it can be one or the other as well) to be injected between the header and footer, inside a <main> and a .container.
 
 [HEAD] is similar to [CONENT], except it will be injected at the end of the <head> HTML element.
 
@@ -27,4 +28,21 @@ There are default values for parameters:
 }
 ```
 
-Regardless, all parameters are highly recommended (other than head) and a file must include an opening (`<?php` or `<?=`) and closing (`?>`) PHP tag before [CONTENT] or else the page will not parse correctly.
+Regardless, all parameters are highly recommended (other than head).
+
+[TITLE] and [KEYWORDS] are not printed as-defined, but are changed a bit. See examples:
+
+```php
+$design["title"]       = "Just another random page";
+$design["keywords"]    = "a, bunch, of, keywords, I'm, too, lazy, to, think, of, any, right, now";
+```
+
+Will produce the following HTML tags (among others):
+
+```html
+...
+<title>Just another random page | Perfect Pearls - Results as perfect as pearls!</title>
+...
+<meta name="keywords" content="a, bunch, of, keywords, I'm, too, lazy, to, think, of, any, right, now, perfect, pearls, results, perfect pearls, order, shop, staff, free, fun, help, media, work, site, scratch, coding">
+...
+```
